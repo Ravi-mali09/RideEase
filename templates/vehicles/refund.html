@@ -1,0 +1,396 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .refund-header {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        padding: 60px 0;
+        text-align: center;
+        color: white;
+        border-radius: 0 0 30px 30px;
+        margin-bottom: 40px;
+    }
+    
+    .refund-header h1 {
+        font-size: 2.5rem;
+        font-weight: bold;
+    }
+    
+    .last-updated {
+        background: #f8f9fa;
+        padding: 10px 20px;
+        border-radius: 10px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .policy-section {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .policy-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .refund-card {
+        text-align: center;
+        padding: 25px;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+    
+    .refund-card.full {
+        background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+    }
+    
+    .refund-card.partial {
+        background: linear-gradient(135deg, #ffe259 0%, #ffa751 100%);
+    }
+    
+    .refund-card.none {
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    }
+    
+    .refund-card:hover {
+        transform: translateY(-10px);
+    }
+    
+    .refund-card i {
+        font-size: 50px;
+        margin-bottom: 15px;
+    }
+    
+    .refund-card h3 {
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    
+    .timeline-step {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+        position: relative;
+    }
+    
+    .timeline-icon {
+        width: 60px;
+        height: 60px;
+        background: #28a745;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-right: 20px;
+        z-index: 1;
+    }
+    
+    .timeline-content {
+        flex: 1;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+    
+    .timeline-step::before {
+        content: '';
+        position: absolute;
+        left: 29px;
+        top: 60px;
+        width: 2px;
+        height: calc(100% - 30px);
+        background: #ddd;
+    }
+    
+    .timeline-step:last-child::before {
+        display: none;
+    }
+    
+    .contact-box {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 20px;
+        padding: 30px;
+        color: white;
+        text-align: center;
+        margin-top: 30px;
+    }
+    
+    .contact-box i {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+    
+    .alert-box {
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<div class="refund-header">
+    <div class="container">
+        <h1><i class="fas fa-money-bill-wave"></i> Refund Policy</h1>
+        <p class="mb-0">Clear, transparent, and fair refund policy for all our customers</p>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            
+            <!-- Last Updated -->
+            <div class="last-updated">
+                <i class="fas fa-calendar-alt text-success"></i> Last Updated: <strong>May 22, 2026</strong> | Effective from: <strong>June 1, 2026</strong>
+            </div>
+            
+            <!-- Refund Cards -->
+            <h2 class="text-center fw-bold mb-4">Refund Eligibility</h2>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="refund-card full">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <h3>100% Full Refund</h3>
+                        <p>Cancellation <strong>24+ hours</strong> before pickup time</p>
+                        <span class="badge bg-success">Full Amount Back</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="refund-card partial">
+                        <i class="fas fa-percent text-warning"></i>
+                        <h3>50% Partial Refund</h3>
+                        <p>Cancellation <strong>within 24 hours</strong> of pickup time</p>
+                        <span class="badge bg-warning text-dark">Half Amount Back</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="refund-card none">
+                        <i class="fas fa-times-circle text-danger"></i>
+                        <h3>No Refund</h3>
+                        <p>No-show or cancellation <strong>after pickup time</strong></p>
+                        <span class="badge bg-danger">No Amount Back</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Refund Process Timeline -->
+            <div class="policy-section">
+                <h3 class="fw-bold text-success mb-4">
+                    <i class="fas fa-clock"></i> Refund Process Timeline
+                </h3>
+                
+                <div class="timeline-step">
+                    <div class="timeline-icon">1</div>
+                    <div class="timeline-content">
+                        <strong>Step 1: Request Cancellation</strong>
+                        <p class="mb-0 text-muted">Go to My Bookings → Select Booking → Request Cancellation</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="timeline-icon">2</div>
+                    <div class="timeline-content">
+                        <strong>Step 2: Review & Approval</strong>
+                        <p class="mb-0 text-muted">Our team reviews your request within 24 hours</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="timeline-icon">3</div>
+                    <div class="timeline-content">
+                        <strong>Step 3: Refund Processing</strong>
+                        <p class="mb-0 text-muted">Refund initiated to your original payment method</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="timeline-icon">4</div>
+                    <div class="timeline-content">
+                        <strong>Step 4: Amount Credited</strong>
+                        <p class="mb-0 text-muted">Amount reflects in your account within 5-7 business days</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detailed Policy -->
+            <div class="policy-section">
+                <h3 class="fw-bold text-success">
+                    <i class="fas fa-file-alt"></i> Detailed Refund Policy
+                </h3>
+                
+                <h5 class="mt-3">✅ Full Refund (100%) - Conditions:</h5>
+                <ul>
+                    <li>Cancellation requested 24 hours or more before scheduled pickup time</li>
+                    <li>Vehicle not yet delivered to pickup location</li>
+                    <li>Technical error from RideEase side (double booking, system error)</li>
+                </ul>
+                
+                <h5 class="mt-3">⚠️ Partial Refund (50%) - Conditions:</h5>
+                <ul>
+                    <li>Cancellation requested within 24 hours of scheduled pickup time</li>
+                    <li>Vehicle already dispatched to pickup location</li>
+                    <li>Customer changes mind after vehicle allocation</li>
+                </ul>
+                
+                <h5 class="mt-3">❌ No Refund - Situations:</h5>
+                <ul>
+                    <li>Customer does not show up at pickup location</li>
+                    <li>Cancellation requested after scheduled pickup time</li>
+                    <li>Customer provides invalid or expired driving license</li>
+                    <li>Customer fails to provide required documents</li>
+                    <li>Vehicle returned with damage (deducted from refund)</li>
+                </ul>
+            </div>
+            
+            <!-- Refund Processing -->
+            <div class="policy-section">
+                <h3 class="fw-bold text-success">
+                    <i class="fas fa-hourglass-half"></i> Refund Processing Time
+                </h3>
+                
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="alert alert-info">
+                            <i class="fas fa-credit-card"></i> <strong>Credit/Debit Card:</strong><br>
+                            5-7 business days
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alert alert-info">
+                            <i class="fas fa-mobile-alt"></i> <strong>UPI / Wallet:</strong><br>
+                            3-5 business days
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alert alert-info">
+                            <i class="fas fa-university"></i> <strong>Net Banking:</strong><br>
+                            5-7 business days
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alert alert-info">
+                            <i class="fas fa-coins"></i> <strong>RideEase Credits:</strong><br>
+                            Instant (within 1 hour)
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box mt-3">
+                    <i class="fas fa-info-circle text-info"></i> 
+                    <strong>Note:</strong> Refund processing time may vary depending on your bank/payment provider. Once processed from our end, the timeline depends on your financial institution.
+                </div>
+            </div>
+            
+            <!-- How to Request Refund -->
+            <div class="policy-section">
+                <h3 class="fw-bold text-success">
+                    <i class="fas fa-question-circle"></i> How to Request a Refund?
+                </h3>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="alert alert-light border">
+                            <i class="fas fa-globe text-primary"></i>
+                            <strong>Method 1: Via Website</strong>
+                            <p class="mb-0 small">Login → My Bookings → Select Booking → Request Cancellation</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alert alert-light border">
+                            <i class="fas fa-phone-alt text-primary"></i>
+                            <strong>Method 2: Call Support</strong>
+                            <p class="mb-0 small">Call us at +91 98765 XXXXX (24/7 Support)</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alert alert-light border">
+                            <i class="fas fa-envelope text-primary"></i>
+                            <strong>Method 3: Email Us</strong>
+                            <p class="mb-0 small">Send email to support@rideease.com with booking ID</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alert alert-light border">
+                            <i class="fas fa-map-marker-alt text-primary"></i>
+                            <strong>Method 4: Visit Office</strong>
+                            <p class="mb-0 small">Kapasan, Chittorgarh, Rajasthan - 312202</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Non-Refundable Items -->
+            <div class="policy-section">
+                <h3 class="fw-bold text-success">
+                    <i class="fas fa-ban"></i> Non-Refundable Items
+                </h3>
+                <ul>
+                    <li>Delivery charges (if already dispatched)</li>
+                    <li>Late return fees</li>
+                    <li>Damage repair costs (deducted from refund)</li>
+                    <li>Fuel charges (if vehicle returned without full tank)</li>
+                    <li>Processing fees (for cancellations within 24 hours)</li>
+                </ul>
+            </div>
+            
+            <!-- Special Circumstances -->
+            <div class="policy-section">
+                <h3 class="fw-bold text-success">
+                    <i class="fas fa-exclamation-triangle"></i> Special Circumstances
+                </h3>
+                
+                <h5>🚗 Vehicle Breakdown:</h5>
+                <p>If vehicle breaks down within first hour of rental due to mechanical issues, you are eligible for 100% refund OR replacement vehicle.</p>
+                
+                <h5 class="mt-3">⚠️ Natural Calamities:</h5>
+                <p>In case of natural disasters, floods, or extreme weather conditions, full refund will be processed regardless of cancellation timing.</p>
+                
+                <h5 class="mt-3">🏥 Medical Emergency:</h5>
+                <p>In case of medical emergency (with valid proof), 100% refund will be provided even for last-minute cancellations.</p>
+            </div>
+            
+            <!-- Contact Support -->
+            <div class="contact-box">
+                <i class="fas fa-headset"></i>
+                <h3>Need Help with Refund?</h3>
+                <p>Our support team is available 24/7 to assist you with any refund-related queries.</p>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <p class="mb-1"><i class="fas fa-phone"></i> <strong>Call:</strong> +91 98765 XXXXX</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1"><i class="fas fa-envelope"></i> <strong>Email:</strong> support@rideease.com</p>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <span class="badge bg-light text-dark p-2">🏠 Kapasan, Chittorgarh, Rajasthan</span>
+                </div>
+                <a href="{% url 'my_bookings' %}" class="btn btn-light btn-lg mt-4 px-4">
+                    <i class="fas fa-bookmark"></i> View My Bookings
+                </a>
+            </div>
+            
+            <!-- Disclaimer -->
+            <div class="alert alert-warning mt-4 text-center">
+                <i class="fas fa-info-circle"></i>
+                <strong>Disclaimer:</strong> This refund policy applies only to direct bookings made through RideEase platform. Third-party bookings may have different policies.
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+{% endblock %}

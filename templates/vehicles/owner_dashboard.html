@@ -1,0 +1,247 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/owner_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ========== PAGE HEADER ========== -->
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-chart-line"></i> Owner Dashboard</h1>
+        <p>Welcome back, {{ user.username }}! Here's your business overview.</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="dashboard-wrapper">
+        
+        <!-- ========== LEFT SIDEBAR ========== -->
+        <div class="sidebar">
+            <div class="sidebar-user">
+                <div class="sidebar-avatar">👑</div>
+                <h5>{{ user.username }}</h5>
+                <p>Owner</p>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="{% url 'owner_dashboard' %}" class="active">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'add_vehicle' %}">
+                        <i class="fas fa-plus-circle"></i> Add Vehicle
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'vehicle_list' %}">
+                        <i class="fas fa-car"></i> All Vehicles
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'home' %}">
+                        <i class="fas fa-globe"></i> Visit Website
+                    </a>
+                </li>
+                <li>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- ========== MAIN CONTENT ========== -->
+        <div class="main-content">
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon vehicles">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{ vehicles|length }}</h3>
+                        <p>Total Vehicles</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bookings">
+                        <i class="fas fa-bookmark"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{ total_bookings|default:"0" }}</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon earnings">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>₹{{ total_earning|default:"0"|floatformat:0 }}</h3>
+                        <p>Total Earnings</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon customers">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{ unique_customers|default:"0" }}</h3>
+                        <p>Customers</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Row -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h5><i class="fas fa-chart-line text-primary"></i> Weekly Bookings</h5>
+                    <canvas id="bookingsChart" height="100"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h5><i class="fas fa-chart-pie text-success"></i> Vehicle Types</h5>
+                    <canvas id="vehicleTypeChart" height="200"></canvas>
+                </div>
+            </div>
+            
+            <!-- Add Vehicle Button -->
+            <div class="mb-4">
+                <a href="{% url 'add_vehicle' %}" class="btn-add-vehicle">
+                    <i class="fas fa-plus-circle"></i> Add New Vehicle
+                </a>
+            </div>
+            
+            <!-- My Vehicles -->
+            <div class="recent-card">
+                <div class="recent-header">
+                    <h4><i class="fas fa-car"></i> My Vehicles</h4>
+                    <a href="{% url 'vehicle_list' %}" class="btn-view-all">View All →</a>
+                </div>
+                
+                {% if vehicles %}
+                <div class="vehicles-grid">
+                    {% for vehicle in vehicles|slice:":6" %}
+                    <div class="vehicle-card-owner">
+                        <img src="{{ vehicle.image.url }}" alt="{{ vehicle.name }}">
+                        <div class="vehicle-card-body">
+                            <h5>{{ vehicle.name }}</h5>
+                            <p>
+                                <i class="fas fa-tag"></i> {{ vehicle.vehicle_type }}<br>
+                                <i class="fas fa-rupee-sign"></i> {{ vehicle.price_per_day }}/day<br>
+                                <i class="fas fa-boxes"></i> Available: {{ vehicle.quantity }}
+                            </p>
+                            <div class="vehicle-card-actions">
+                                <a href="{% url 'edit_vehicle' vehicle.id %}" class="btn-edit">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a href="{% url 'delete_vehicle' vehicle.id %}" class="btn-delete" onclick="return confirm('Delete this vehicle?');">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <p class="text-muted">No vehicles added yet.</p>
+                    <a href="{% url 'add_vehicle' %}" class="btn-add-vehicle">
+                        <i class="fas fa-plus-circle"></i> Add Your First Vehicle
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Recent Bookings -->
+            <div class="recent-card">
+                <div class="recent-header">
+                    <h4><i class="fas fa-clock"></i> Recent Bookings</h4>
+                </div>
+                
+                {% if bookings %}
+                <div class="table-responsive">
+                    <table class="recent-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Vehicle</th>
+                                <th>Dates</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings|slice:":5" %}
+                            <tr>
+                                <td>{{ booking.user.username }}</td>
+                                <td>{{ booking.vehicle.name }}</td>
+                                <td>{{ booking.start_date|date:"d M" }} → {{ booking.end_date|date:"d M" }}</td>
+                                <td>₹{{ booking.total_price }}</td>
+                                <td>
+                                    {% if booking.payment_status %}
+                                        <span class="status-badge status-paid">Paid</span>
+                                    {% else %}
+                                        <span class="status-badge status-pending">Pending</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center py-3">No bookings yet.</p>
+                {% endif %}
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var ctx1 = document.getElementById('bookingsChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Bookings',
+                data: {{ weekly_data|default:"[5, 8, 12, 9, 15, 20, 18]"|safe }},
+                borderColor: '#667eea',
+                backgroundColor: 'rgba(102,126,234,0.1)',
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    var ctx2 = document.getElementById('vehicleTypeChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: ['Cars', 'Bikes', 'Scooters'],
+            datasets: [{
+                data: [{{ car_count|default:"0" }}, {{ bike_count|default:"0" }}, {{ scooter_count|default:"0" }}],
+                backgroundColor: ['#667eea', '#28a745', '#ffc107'],
+                borderWidth: 0
+            }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    });
+</script>
+
+{% endblock %}

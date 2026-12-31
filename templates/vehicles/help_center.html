@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .help-header {
+        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        padding: 60px 0;
+        text-align: center;
+        color: white;
+        border-radius: 20px;
+        margin-bottom: 40px;
+    }
+    
+    .faq-card {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+    
+    .faq-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .contact-info {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 15px;
+        padding: 25px;
+        color: white;
+        margin-top: 30px;
+    }
+    
+    .step-circle {
+        width: 40px;
+        height: 40px;
+        background: #17a2b8;
+        color: white;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<div class="help-header">
+    <div class="container">
+        <h1 class="fw-bold mb-2">
+            <i class="fas fa-question-circle"></i> Help Center
+        </h1>
+        <p class="mb-0">How can we help you today?</p>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            
+            <!-- 📍 Location Address Card -->
+            <div class="card shadow-sm border-0 rounded-4 mb-4" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-map-marker-alt fa-3x text-danger me-3"></i>
+                        <div>
+                            <h4 class="fw-bold mb-1">📍 Our Office Address</h4>
+                            <p class="mb-0 fw-bold">
+                                RideEase Headquarters<br>
+                                Kapasan, Chittorgarh, Rajasthan - 312202<br>
+                                <span class="badge bg-danger mt-2">📍 Near Bus Stand, Main Market</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- How to Book -->
+            <div class="card shadow-sm border-0 rounded-4 mb-4 faq-card">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold text-info mb-3">
+                        <i class="fas fa-book"></i> How to Book a Vehicle?
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><span class="step-circle">1</span> Browse our vehicle collection</p>
+                            <p><span class="step-circle">2</span> Select your preferred vehicle</p>
+                            <p><span class="step-circle">3</span> Choose start and end dates</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><span class="step-circle">4</span> Enter pickup location</p>
+                            <p><span class="step-circle">5</span> Complete payment</p>
+                            <p><span class="step-circle">6</span> Enjoy your ride!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQs -->
+            <h3 class="fw-bold mb-3">
+                <i class="fas fa-question-circle text-info"></i> Frequently Asked Questions
+            </h3>
+            
+            <div class="card shadow-sm border-0 rounded-4 mb-3 faq-card">
+                <div class="card-body p-4">
+                    <strong class="text-info">❓ Is there any security deposit?</strong>
+                    <p class="text-muted mb-0">✅ No, we don't take any security deposit. Just pay the rental amount.</p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm border-0 rounded-4 mb-3 faq-card">
+                <div class="card-body p-4">
+                    <strong class="text-info">❓ Can I cancel my booking?</strong>
+                    <p class="text-muted mb-0">✅ Yes, you can cancel 24 hours before pickup for full refund.</p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm border-0 rounded-4 mb-3 faq-card">
+                <div class="card-body p-4">
+                    <strong class="text-info">❓ Do you provide delivery?</strong>
+                    <p class="text-muted mb-0">✅ Yes, free delivery within Chittorgarh district limits.</p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm border-0 rounded-4 mb-3 faq-card">
+                <div class="card-body p-4">
+                    <strong class="text-info">❓ What documents are required?</strong>
+                    <p class="text-muted mb-0">✅ Driving license and ID proof (Aadhar/PAN/Passport).</p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm border-0 rounded-4 mb-3 faq-card">
+                <div class="card-body p-4">
+                    <strong class="text-info">❓ Do you serve in Kapasan?</strong>
+                    <p class="text-muted mb-0">✅ Yes! We provide vehicle rental services in Kapasan, Chittorgarh, and surrounding areas.</p>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm border-0 rounded-4 mb-3 faq-card">
+                <div class="card-body p-4">
+                    <strong class="text-info">❓ What are your operating hours?</strong>
+                    <p class="text-muted mb-0">✅ We are open 24/7, 365 days a year!</p>
+                </div>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <div class="row text-center">
+                    <div class="col-md-4 mb-3">
+                        <i class="fas fa-map-marker-alt fa-2x mb-2"></i>
+                        <h6>Visit Us</h6>
+                        <p class="small mb-0">Kapasan, Chittorgarh<br>Rajasthan - 312202</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <i class="fas fa-phone-alt fa-2x mb-2"></i>
+                        <h6>Call Us</h6>
+                        <p class="small mb-0">+91 98765 XXXXX<br>24/7 Support</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <i class="fas fa-envelope fa-2x mb-2"></i>
+                        <h6>Email Us</h6>
+                        <p class="small mb-0">support@rideease.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Still have questions -->
+            <div class="alert alert-info text-center mt-4">
+                <i class="fas fa-headset fa-2x mb-2 d-block"></i>
+                <strong>Still have questions?</strong><br>
+                Call us at <strong class="fs-5">+91 98765 XXXXX</strong> or visit our office in <strong>Kapasan, Chittorgarh</strong>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+{% endblock %}

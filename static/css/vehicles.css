@@ -1,0 +1,37 @@
+/* Vehicle Cards */
+.vehicle-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.vehicle-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.vehicle-img {
+    height: 220px;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+.vehicle-card:hover .vehicle-img {
+    transform: scale(1.05);
+}
+
+/* Search Form */
+.search-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .vehicle-img {
+        height: 180px;
+    }
+}

@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .payment-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 20px;
+    }
+    
+    .payment-card {
+        background: white;
+        border-radius: 25px;
+        max-width: 500px;
+        width: 100%;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        animation: fadeInUp 0.5s ease;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .payment-header {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+    
+    .payment-header h2 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: bold;
+    }
+    
+    .payment-header p {
+        margin: 10px 0 0;
+        opacity: 0.9;
+    }
+    
+    .payment-body {
+        padding: 30px;
+    }
+    
+    .amount-box {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+    
+    .amount-label {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 5px;
+    }
+    
+    .amount-value {
+        font-size: 36px;
+        font-weight: bold;
+        color: #28a745;
+    }
+    
+    .qr-section {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+    
+    .qr-code {
+        background: white;
+        padding: 15px;
+        border-radius: 20px;
+        display: inline-block;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* QR Placeholder - No image file needed */
+    .qr-placeholder {
+        width: 200px;
+        height: 200px;
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin: 0 auto;
+        border: 2px dashed #ffc107;
+    }
+    
+    .qr-placeholder i {
+        font-size: 60px;
+        margin-bottom: 10px;
+    }
+    
+    .qr-placeholder span {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+    
+    .upi-id {
+        background: #f0f0f0;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+        margin: 15px 0;
+        font-family: monospace;
+        font-size: 16px;
+    }
+    
+    .btn-pay {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #28a745, #20c997);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+    
+    .btn-pay:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40,167,69,0.4);
+    }
+    
+    .test-mode {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+    
+    .test-mode i {
+        color: #ffc107;
+        margin-right: 8px;
+    }
+    
+    @media (max-width: 768px) {
+        .payment-card {
+            margin: 20px;
+        }
+        
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+        }
+        
+        .qr-placeholder i {
+            font-size: 45px;
+        }
+        
+        .amount-value {
+            font-size: 28px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="payment-container">
+    <div class="payment-card">
+        
+        <div class="payment-header">
+            <h2><i class="fas fa-qrcode"></i> Scan & Pay</h2>
+            <p>Complete your payment securely</p>
+        </div>
+        
+        <div class="payment-body">
+            
+            <!-- Test Mode Alert -->
+            <div class="test-mode">
+                <i class="fas fa-flask"></i>
+                <strong>TEST MODE</strong> - This is a practice payment. No actual money will be deducted.
+            </div>
+            
+            <!-- Amount Display -->
+            <div class="amount-box">
+                <div class="amount-label">
+                    <i class="fas fa-rupee-sign"></i> Total Amount to Pay
+                </div>
+                <div class="amount-value">
+                    ₹{{ total_price|default:"500" }}
+                </div>
+            </div>
+            
+            <!-- QR Code Section - Using Placeholder (No image file needed) -->
+            <div class="qr-section">
+                <div class="qr-code">
+                    <div class="qr-placeholder">
+                        <i class="fas fa-qrcode"></i>
+                        <span>Demo QR Code</span>
+                        <span style="font-size: 10px;">Scan to Pay</span>
+                    </div>
+                </div>
+                
+                <!-- UPI ID -->
+                <div class="upi-id">
+                    <i class="fas fa-credit-card"></i> rideease@okhdfcbank
+                </div>
+                
+                <small class="text-muted">
+                    <i class="fas fa-info-circle"></i> Scan QR code or use UPI ID for payment
+                </small>
+            </div>
+            
+            <!-- Alternative Payment Options -->
+            <div class="text-center mb-3">
+                <small class="text-muted">Or pay with</small>
+                <div class="d-flex justify-content-center gap-3 mt-2">
+                    <span class="badge bg-primary p-2"><i class="fab fa-google-pay"></i> Google Pay</span>
+                    <span class="badge bg-primary p-2"><i class="fab fa-paypal"></i> PhonePe</span>
+                    <span class="badge bg-primary p-2"><i class="fas fa-mobile-alt"></i> Paytm</span>
+                </div>
+            </div>
+            
+            <!-- Pay Now Button -->
+            <form method="POST" action="{% url 'payment_success' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-pay">
+                    <i class="fas fa-check-circle"></i> I have made the payment
+                </button>
+            </form>
+            
+            <p class="text-center text-muted small mt-3">
+                <i class="fas fa-lock"></i> Secure payment gateway
+            </p>
+            
+        </div>
+        
+    </div>
+</div>
+
+{% endblock %}

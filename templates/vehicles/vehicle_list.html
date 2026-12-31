@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/vehicle_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ========== PAGE HEADER ========== -->
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-car"></i> Available Vehicles</h1>
+        <p>Choose from our wide range of cars, bikes and scooters</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row g-4">
+        
+        <!-- ========== LEFT SIDEBAR - FILTERS ========== -->
+        <div class="col-lg-3">
+            <div class="filter-sidebar">
+                <h5 class="filter-title"><i class="fas fa-filter"></i> Filter Vehicles</h5>
+                
+                <form method="GET" id="filterForm">
+                    <!-- Search -->
+                    <div class="filter-section">
+                        <label class="filter-label">Search</label>
+                        <div class="search-field-sidebar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" name="q" value="{{ query }}" placeholder="Search vehicles..." class="form-control">
+                        </div>
+                    </div>
+                    
+                    <!-- Vehicle Type -->
+                    <div class="filter-section">
+                        <label class="filter-label">Vehicle Type</label>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="radio" name="type" value="" {% if not selected_type %}checked{% endif %}>
+                                <span>All Types</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="type" value="Car" {% if selected_type == 'Car' %}checked{% endif %}>
+                                <span>🚗 Car</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="type" value="Bike" {% if selected_type == 'Bike' %}checked{% endif %}>
+                                <span>🏍️ Bike</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="type" value="Scooter" {% if selected_type == 'Scooter' %}checked{% endif %}>
+                                <span>🛵 Scooter</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Price Range -->
+                    <div class="filter-section">
+                        <label class="filter-label">Price Range (per day)</label>
+                        <div class="price-range-display">
+                            <span>₹0</span>
+                            <span>₹5,000</span>
+                        </div>
+                        <input type="range" class="price-range" min="0" max="5000" step="100" value="5000">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 mt-3">
+                        <i class="fas fa-search"></i> Apply Filters
+                    </button>
+                    
+                    <a href="{% url 'vehicle_list' %}" class="btn btn-outline-secondary w-100 mt-2">
+                        <i class="fas fa-times"></i> Clear Filters
+                    </a>
+                </form>
+            </div>
+        </div>
+        
+        <!-- ========== RIGHT - VEHICLE GRID ========== -->
+        <div class="col-lg-9">
+            
+            <!-- Results Header -->
+            <div class="results-header">
+                <p class="mb-0"><strong>{{ vehicles|length }}</strong> vehicles found</p>
+                <select class="form-select form-select-sm" style="width: auto;">
+                    <option>Sort by: Recommended</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                </select>
+            </div>
+            
+            <!-- Vehicles Grid -->
+            <div class="row g-4">
+                {% for vehicle in vehicles %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="vehicle-card">
+                        <div class="vehicle-image-wrapper">
+                            <img src="{{ vehicle.image.url }}" alt="{{ vehicle.name }}">
+                            <span class="vehicle-type-badge">
+                                {% if vehicle.vehicle_type == 'Car' %}🚗{% elif vehicle.vehicle_type == 'Bike' %}🏍️{% else %}🛵{% endif %}
+                                {{ vehicle.vehicle_type }}
+                            </span>
+                        </div>
+                        <div class="vehicle-details">
+                            <h5 class="vehicle-title">{{ vehicle.name }}</h5>
+                            <p class="vehicle-description">{{ vehicle.description|truncatewords:10 }}</p>
+                            
+                            <div class="vehicle-specs">
+                                <span><i class="fas fa-users"></i> {{ vehicle.quantity }} available</span>
+                                <span><i class="fas fa-star text-warning"></i> 4.8</span>
+                            </div>
+                            
+                            <div class="vehicle-footer">
+                                <div class="vehicle-price">
+                                    ₹{{ vehicle.price_per_day }}<small>/day</small>
+                                </div>
+                                <a href="{% url 'book_vehicle' vehicle.id %}" class="btn btn-primary btn-sm">
+                                    Book Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="empty-state">
+                        <div class="empty-icon">🔍</div>
+                        <h3>No Vehicles Found</h3>
+                        <p>Try changing your search or filter criteria</p>
+                        <a href="{% url 'vehicle_list' %}" class="btn btn-primary">View All Vehicles</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            
+            <div class="card text-center shadow-lg border-0" style="border-radius: 20px; overflow: hidden;">
+                
+                <div style="background: linear-gradient(135deg, #28a745, #20c997); padding: 40px;">
+                    <i class="fas fa-check-circle fa-5x text-white"></i>
+                    <h1 class="text-white mt-3">Payment Successful! 🎉</h1>
+                </div>
+                
+                <div class="card-body p-5">
+                    
+                    <h3 class="fw-bold">{{ vehicle.name }}</h3>
+                    
+                    <div class="alert alert-success mt-4">
+                        <i class="fas fa-rupee-sign"></i>
+                        <strong>Total Amount Paid:</strong> ₹{{ total_price }}
+                    </div>
+                    
+                    <p class="text-muted mt-3">
+                        Thank you for booking with RideEase! 
+                        Your vehicle will be delivered at your location.
+                    </p>
+                    
+                    <div class="mt-4">
+                        <a href="{% url 'my_bookings' %}" class="btn btn-primary px-4">
+                            <i class="fas fa-bookmark"></i> View My Bookings
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary px-4 ms-2">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    #map {
+        height: 300px;
+        width: 100%;
+        border-radius: 15px;
+        margin-top: 10px;
+    }
+    .location-card {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 15px;
+        margin-top: 15px;
+    }
+    .selected-location {
+        background: #e8f5e9;
+        border-left: 4px solid #28a745;
+    }
+    .map-container {
+        position: relative;
+    }
+    .pick-location-btn {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        z-index: 1000;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+    <div class="row g-4">
+        
+        <!-- LEFT SIDE: Vehicle Detail -->
+        <div class="col-lg-5 col-12">
+            <div class="card shadow-sm border-0" style="border-radius: 20px; overflow: hidden;">
+                <img src="{{ vehicle.image.url }}" class="img-fluid" style="height: 250px; object-fit: cover;">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold">{{ vehicle.name }}</h3>
+                    <p class="text-muted">
+                        <i class="fas fa-tag"></i> {{ vehicle.vehicle_type }}
+                    </p>
+                    <h4 class="text-success fw-bold">₹{{ vehicle.price_per_day }}/day</h4>
+                    <p class="text-muted small">{{ vehicle.description }}</p>
+                    
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle"></i> Free delivery within city limits
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RIGHT SIDE: Booking Form with Map -->
+        <div class="col-lg-7 col-12">
+            <div class="card shadow-sm border-0" style="border-radius: 20px;">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h4 class="fw-bold mb-0">
+                        <i class="fas fa-calendar-check text-primary"></i> Complete Your Booking
+                    </h4>
+                </div>
+                
+                <div class="card-body p-4">
+                    
+                    {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                    {% endif %}
+                    
+                    <form method="POST" id="bookingForm">
+                        {% csrf_token %}
+                        
+                        <!-- Dates -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-calendar-alt text-primary"></i> Start Date
+                                </label>
+                                <input type="date" name="start_date" id="start_date" 
+                                       class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-calendar-check text-primary"></i> End Date
+                                </label>
+                                <input type="date" name="end_date" id="end_date" 
+                                       class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Pickup Location with Map -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-map-marker-alt text-primary"></i> Pickup Location
+                            </label>
+                            <input type="text" name="pickup_location" id="pickup_location" 
+                                   class="form-control" placeholder="Search or select on map" 
+                                   required>
+                            <small class="text-muted">Click on map to select location</small>
+                            
+                            <!-- Google Map -->
+                            <div class="map-container mt-2">
+                                <div id="map"></div>
+                            </div>
+                            
+                            <!-- Selected Location Display -->
+                            <div id="selectedLocationCard" class="location-card" style="display: none;">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success fa-2x me-3"></i>
+                                    <div>
+                                        <strong>Selected Location:</strong>
+                                        <span id="selectedLocationText"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Price Summary -->
+                        <div class="bg-light p-3 rounded mb-4">
+                            <h6 class="fw-bold">Price Summary</h6>
+                            <div class="d-flex justify-content-between">
+                                <span>Price per day:</span>
+                                <span>₹{{ vehicle.price_per_day }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Number of days:</span>
+                                <span id="daysCount">0</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between fw-bold">
+                                <span>Total Price:</span>
+                                <span id="totalPrice" class="text-success">₹0</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-success w-100 py-3 fw-bold">
+                            <i class="fas fa-check-circle"></i> Confirm Booking
+                        </button>
+                        
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<script>
+    // Calculate days and total price
+    function calculateTotal() {
+        var start = document.getElementById("start_date").value;
+        var end = document.getElementById("end_date").value;
+        var pricePerDay = parseFloat("{{ vehicle.price_per_day }}") || 0;
+        
+        if (start && end) {
+            var startDate = new Date(start);
+            var endDate = new Date(end);
+            var days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+            
+            // ✅ FIX: Allow same day booking (days can be 0)
+            if (days < 0) {
+                document.getElementById("daysCount").innerHTML = "Invalid dates";
+                document.getElementById("totalPrice").innerHTML = "₹0";
+            } else if (days === 0) {
+                // Same day booking = 1 day
+                days = 1;
+                document.getElementById("daysCount").innerHTML = days;
+                var total = days * pricePerDay;
+                document.getElementById("totalPrice").innerHTML = "₹" + total;
+            } else {
+                document.getElementById("daysCount").innerHTML = days;
+                var total = days * pricePerDay;
+                document.getElementById("totalPrice").innerHTML = "₹" + total;
+            }
+        }
+    }
+    
+    // Add event listeners
+    document.getElementById("start_date").addEventListener("change", calculateTotal);
+    document.getElementById("end_date").addEventListener("change", calculateTotal);
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+
+{% endblock %}

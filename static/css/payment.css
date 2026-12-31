@@ -1,0 +1,27 @@
+/* Payment Page */
+.payment-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.payment-summary {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.btn-pay {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.btn-pay:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40,167,69,0.4);
+}

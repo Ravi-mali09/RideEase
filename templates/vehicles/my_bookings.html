@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/my_bookings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-bookmark"></i> My Bookings</h1>
+        <p>View and manage all your vehicle bookings</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert-custom 
+            {% if message.tags == 'success' %}alert-success-custom
+            {% elif message.tags == 'error' %}alert-error-custom
+            {% else %}alert-warning-custom{% endif %}">
+            <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+            {{ message }}
+        </div>
+        {% endfor %}
+    {% endif %}
+    
+    <!-- Stats Cards -->
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-number">{{ bookings|length }}</div>
+            <div class="stat-label">Total Bookings</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-number">₹{{ total_spent|default:"0" }}</div>
+            <div class="stat-label">Total Spent</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-number">{{ active_bookings|default:"0" }}</div>
+            <div class="stat-label">Active Bookings</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-number">{{ completed_bookings|default:"0" }}</div>
+            <div class="stat-label">Completed</div>
+        </div>
+    </div>
+    
+    <!-- Bookings Table -->
+    <div class="bookings-card">
+        <h3 class="section-title">
+            <i class="fas fa-list"></i> Booking History
+        </h3>
+        
+        {% if bookings %}
+        <div class="table-responsive">
+            <table class="booking-table">
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Booking Date</th>
+                        <th>Rental Period</th>
+                        <th>Amount</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>
+                            <div class="vehicle-name">{{ booking.vehicle.name }}</div>
+                            <span class="vehicle-type">{{ booking.vehicle.vehicle_type }}</span>
+                        </td>
+                        <td>
+                            {{ booking.start_date|date:"d M Y" }}
+                            <br>
+                            <small class="text-muted">{{ booking.start_date|time:"h:i A" }}</small>
+                        </td>
+                        <td>
+                            {{ booking.start_date|date:"d M Y" }}
+                            <br>
+                            <i class="fas fa-arrow-right"></i>
+                            <br>
+                            {{ booking.end_date|date:"d M Y" }}
+                        </td>
+                        <td>
+                            <span class="price-amount">₹{{ booking.total_price }}</span>
+                        </td>
+                        <td>
+                            {{ booking.pickup_location }}
+                            <br>
+                            <a href="https://www.google.com/maps/search/?api=1&query={{ booking.pickup_location|urlencode }}" target="_blank" class="map-link">
+                                <i class="fas fa-map-marker-alt"></i> View Map
+                            </a>
+                        </td>
+                        <td>
+                            {% if booking.is_cancelled %}
+                                <span class="badge-cancelled">
+                                    <i class="fas fa-ban"></i> Cancelled
+                                </span>
+                                {% if booking.refund_amount > 0 %}
+                                <br>
+                                <small class="text-success">Refund: ₹{{ booking.refund_amount }}</small>
+                                {% endif %}
+                            {% elif booking.payment_status %}
+                                <span class="badge-paid">
+                                    <i class="fas fa-check-circle"></i> Paid
+                                </span>
+                            {% else %}
+                                <span class="badge-pending">
+                                    <i class="fas fa-clock"></i> Pending
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if not booking.is_cancelled %}
+                            <form method="POST" action="{% url 'cancel_booking' booking.id %}" onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                                {% csrf_token %}
+                                <button type="submit" class="cancel-btn">
+                                    <i class="fas fa-times-circle"></i> Cancel
+                                </button>
+                            </form>
+                            {% else %}
+                            <span class="badge-cancelled" style="background: #6c757d;">
+                                <i class="fas fa-check"></i> Cancelled
+                            </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <h3>No Bookings Yet!</h3>
+            <p>You haven't booked any vehicle. Start your first ride now!</p>
+            <a href="{% url 'vehicle_list' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-car"></i> Browse Vehicles
+            </a>
+        </div>
+        {% endif %}
+        
+    </div>
+    
+</div>
+
+{% endblock %}
